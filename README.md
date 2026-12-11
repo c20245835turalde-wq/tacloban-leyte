@@ -18,18 +18,31 @@ npm install
 npm run dev
 ```
 
-Create and preview a production build:
+Create a production build:
 
 ```sh
 npm run build
-npm run preview
 ```
 
 ## Technology
 
 - Astro with file-based routes and reusable `.astro` components
 - Tailwind CSS v4 via the Vite plugin, with a custom editorial design system
+- Resend contact form handled by an on-demand Astro API route on Vercel
 - Persistent light/dark theme preference using `localStorage`
+
+## Resend contact form setup
+
+The contact API key is server-only and must never be added to client code or committed.
+
+1. Copy `.env.example` to `.env` and set `RESEND_API_KEY` plus `CONTACT_TO_EMAIL` using your own values.
+2. Restart `npm run dev` after changing `.env`. Without credentials, form submissions go to `/error`.
+3. In Vercel project settings, add both variables to the Preview and Production environments, then redeploy.
+4. Resend's `onboarding@resend.dev` test sender can only deliver to the email address registered to your Resend account.
+5. Test a real delivery on the feature branch before merging it into `main`.
+
+The form validates input on the server and includes a hidden honeypot. Its success and failure routes are `/thanks` and `/error`.
+Use `npm run dev` to test locally; the Vercel adapter does not support Astro's `npm run preview` workflow.
 
 ## Design palette
 

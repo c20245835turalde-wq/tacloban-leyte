@@ -1,11 +1,18 @@
 ---
 ---
 
-<form class="contact-form" id="visitor-contact-form">
-	<p class="form-intro">Prepare a visitor inquiry or leave feedback. This demonstration form does not send messages to an inbox.</p>
+<form class="contact-form" action="/api/contact" method="POST">
+	<p class="form-intro">Send a question or feedback to the site owner. Please do not include sensitive information.</p>
 	<label>
 		<span>Your name</span>
-		<input type="text" name="name" autocomplete="name" placeholder="How should we address you?" required />
+		<input
+			type="text"
+			name="name"
+			autocomplete="name"
+			placeholder="How should we address you?"
+			maxlength="100"
+			required
+		/>
 	</label>
 	<label>
 		<span>Email address</span>
@@ -14,6 +21,7 @@
 			name="email"
 			autocomplete="email"
 			placeholder="you@example.com"
+			maxlength="254"
 			required
 		/>
 	</label>
@@ -21,11 +29,11 @@
 		<span>What can we help with?</span>
 		<select name="topic" required>
 			<option value="" disabled selected>Select a topic</option>
-			<option>Getting around Leyte</option>
-			<option>Landmarks and local history</option>
-			<option>Festivals and cultural events</option>
-			<option>Responsible island visits</option>
-			<option>Other visitor feedback</option>
+			<option value="Getting around Leyte">Getting around Leyte</option>
+			<option value="Landmarks and local history">Landmarks and local history</option>
+			<option value="Festivals and cultural events">Festivals and cultural events</option>
+			<option value="Responsible island visits">Responsible island visits</option>
+			<option value="Other visitor feedback">Other visitor feedback</option>
 		</select>
 	</label>
 	<label>
@@ -34,52 +42,18 @@
 			name="message"
 			rows="4"
 			minlength="10"
-			maxlength="1200"
+			maxlength="2000"
 			placeholder="Share your question or feedback..."
 			required></textarea>
 	</label>
 	<button class="button button-dark form-submit" type="submit">
-		Copy message <span aria-hidden="true">↗</span>
+		Send inquiry <span aria-hidden="true">↗</span>
 	</button>
-	<div class="copy-fallback" id="copy-fallback" hidden>
-		<label for="copy-fallback-message">Message to copy manually</label>
-		<textarea id="copy-fallback-message" rows="6" readonly></textarea>
+	<div class="honeypot" aria-hidden="true">
+		<label for="website">Leave this field empty</label>
+		<input id="website" type="text" name="website" tabindex="-1" autocomplete="off" />
 	</div>
-	<p class="form-note" id="form-status" role="status" aria-live="polite">
-		This guide is an independent visitor resource. Please confirm official schedules and services locally.
+	<p class="form-note">
+		Your message is sent by email to the site owner. This independent guide is not an official tourism office.
 	</p>
 </form>
-
-<script>
-	const form = document.querySelector('#visitor-contact-form');
-	const status = document.querySelector('#form-status');
-	const copyFallback = document.querySelector('#copy-fallback');
-	const copyFallbackMessage = document.querySelector('#copy-fallback-message');
-
-	form?.addEventListener('submit', async (event) => {
-		event.preventDefault();
-		if (!(form instanceof HTMLFormElement)) return;
-
-		const fields = new FormData(form);
-		const message = [
-			`Name: ${String(fields.get('name') ?? '')}`,
-			`Email: ${String(fields.get('email') ?? '')}`,
-			`Topic: ${String(fields.get('topic') ?? '')}`,
-			'',
-			String(fields.get('message') ?? ''),
-		].join('\n');
-
-		try {
-			await navigator.clipboard.writeText(message);
-			if (status) status.textContent = 'Message copied. This demo does not send or store submissions.';
-		} catch {
-			if (copyFallback instanceof HTMLElement) copyFallback.hidden = false;
-			if (copyFallbackMessage instanceof HTMLTextAreaElement) {
-				copyFallbackMessage.value = message;
-				copyFallbackMessage.focus();
-				copyFallbackMessage.select();
-			}
-			if (status) status.textContent = 'Automatic copying is unavailable. The prepared message is selected below for you to copy.';
-		}
-	});
-</script>
