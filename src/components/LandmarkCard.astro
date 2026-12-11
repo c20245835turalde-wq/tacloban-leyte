@@ -7,6 +7,7 @@ interface Landmark {
 	description: string;
 	image: string;
 	alt: string;
+	imageNote?: string;
 }
 
 interface Props {
@@ -22,7 +23,7 @@ const { landmark, featured = false } = Astro.props;
 		<img src={landmark.image} alt={landmark.alt} loading={featured ? 'eager' : 'lazy'} />
 		<span class="image-number">{landmark.number}</span>
 		<span class="image-category">{landmark.category}</span>
-		<span class="image-note">Illustrative photo</span>
+		<span class="image-note">{landmark.imageNote ?? 'Illustrative photo'}</span>
 	</div>
 	<div class="landmark-copy">
 		<p class="card-location"><span aria-hidden="true">⌖</span> {landmark.location}</p>

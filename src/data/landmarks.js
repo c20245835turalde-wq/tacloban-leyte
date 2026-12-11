@@ -17,9 +17,9 @@ export const landmarks = [
 		category: 'Cultural heritage',
 		description:
 			'A former presidential guest house now preserved as a museum, offering a window into the region’s layered political and cultural history.',
-		image:
-			'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
-		alt: 'An ornate heritage interior with warm light',
+		image: '/images/landmarks/santo-nino-shrine-user.png',
+		alt: 'A sculptural display inside the Santo Niño Shrine Museum',
+		imageNote: 'User-provided photo',
 	},
 	{
 		number: '03',
@@ -28,9 +28,9 @@ export const landmarks = [
 		category: 'Engineering landmark',
 		description:
 			'Wind across the graceful steel spans linking Leyte and Samar, with broad views over the San Juanico Strait and its many small islands.',
-		image:
-			'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85',
-		alt: 'Blue water and small islands seen from above',
+		image: '/images/landmarks/san-juanico-bridge-user.png',
+		alt: 'San Juanico Bridge crossing the water between Leyte and Samar',
+		imageNote: 'User-provided photo',
 	},
 	{
 		number: '04',
@@ -39,9 +39,9 @@ export const landmarks = [
 		category: 'Civic landmark',
 		description:
 			'The neoclassical capitol stands at the heart of Tacloban, a historic civic building and a good starting point for a downtown heritage walk.',
-		image:
-			'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85',
-		alt: 'A neoclassical civic building with columns',
+		image: '/images/landmarks/leyte-capitol-user.png',
+		alt: 'The white-columned Leyte Provincial Capitol in Tacloban',
+		imageNote: 'User-provided photo',
 	},
 	{
 		number: '05',
@@ -50,9 +50,9 @@ export const landmarks = [
 		category: 'Community memorial',
 		description:
 			'This preserved ship’s bow remembers the lives lost during Super Typhoon Yolanda and the resilience of the communities who rebuilt.',
-		image:
-			'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
-		alt: 'A coastal landscape beneath a wide sky',
+		image: '/images/landmarks/eva-jocelyn-memorial-user.png',
+		alt: 'The bow of the M/V Eva Jocelyn memorial displayed in Tacloban',
+		imageNote: 'User-provided photo',
 	},
 	{
 		number: '06',
