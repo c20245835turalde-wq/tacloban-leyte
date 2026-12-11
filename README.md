@@ -29,7 +29,6 @@ npm run preview
 
 - Astro with file-based routes and reusable `.astro` components
 - Tailwind CSS v4 via the Vite plugin, with a custom editorial design system
-- GSAP and ScrollTrigger for reduced-motion-aware page and scroll animations
 - Persistent light/dark theme preference using `localStorage`
 
 ## Design palette
