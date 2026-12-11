@@ -9,19 +9,6 @@ A multi-page cultural heritage and visitor guide to Tacloban and Leyte, Philippi
 - `/festivals` — annual celebrations and visitor etiquette
 - `/visit` — practical travel information and visitor inquiry form
 
-## Project links
-
-- Source repository: https://github.com/c20245835turalde-wq/tacloban-leyte
-- Live site: https://tacloban-leyte.vercel.app/
-
-## Final verification
-
-- All four routes return HTTP 200 on the live site.
-- Light/dark mode preference persists after reload and route navigation.
-- Reduced-motion mode keeps content visible without running GSAP entrance animations.
-- Mobile layout and navigation were checked at a 390 px viewport with no horizontal overflow.
-- `npm run build` completes successfully.
-
 ## Run locally
 
 Requires Node.js `>=22.23.4`.
