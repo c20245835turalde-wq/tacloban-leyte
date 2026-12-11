@@ -19,7 +19,7 @@ interface Props {
 const { festival } = Astro.props;
 ---
 
-<article class="festival-card reveal">
+<article class="festival-card">
 	<div class="festival-image-wrap">
 		<img src={festival.image} alt={festival.alt} loading="lazy" />
 		<span class="image-number">{festival.number}</span>

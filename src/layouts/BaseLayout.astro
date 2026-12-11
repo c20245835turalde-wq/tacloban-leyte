@@ -39,15 +39,9 @@ const { title, description } = Astro.props;
 		</script>
 	</head>
 	<body>
-		<div class="scroll-progress" aria-hidden="true">
-			<span class="scroll-progress-bar"></span>
-		</div>
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<Header />
 		<main id="main-content"><slot /></main>
 		<Footer />
-		<script>
-			import '../scripts/animations.js';
-		</script>
 	</body>
 </html>
