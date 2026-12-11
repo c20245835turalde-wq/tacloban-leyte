@@ -1211,6 +1211,31 @@ h3 {
 	line-height: 1.7;
 }
 
+.copy-fallback {
+	display: grid;
+	grid-column: 1 / -1;
+	gap: 7px;
+	color: var(--ink);
+	font-size: 10px;
+	font-weight: 600;
+}
+
+.copy-fallback[hidden] {
+	display: none;
+}
+
+.copy-fallback textarea {
+	width: 100%;
+	min-height: 110px;
+	padding: 12px;
+	border: 1px solid var(--line);
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 11px;
+	font-weight: 400;
+	resize: vertical;
+}
+
 .site-footer {
 	padding: 62px max(40px, calc((100vw - 1300px) / 2)) 22px;
 	background: #273241;

@@ -41,6 +41,10 @@
 	<button class="button button-dark form-submit" type="submit">
 		Copy message <span aria-hidden="true">↗</span>
 	</button>
+	<div class="copy-fallback" id="copy-fallback" hidden>
+		<label for="copy-fallback-message">Message to copy manually</label>
+		<textarea id="copy-fallback-message" rows="6" readonly></textarea>
+	</div>
 	<p class="form-note" id="form-status" role="status" aria-live="polite">
 		This guide is an independent visitor resource. Please confirm official schedules and services locally.
 	</p>
@@ -49,6 +53,8 @@
 <script>
 	const form = document.querySelector('#visitor-contact-form');
 	const status = document.querySelector('#form-status');
+	const copyFallback = document.querySelector('#copy-fallback');
+	const copyFallbackMessage = document.querySelector('#copy-fallback-message');
 
 	form?.addEventListener('submit', async (event) => {
 		event.preventDefault();
@@ -67,7 +73,13 @@
 			await navigator.clipboard.writeText(message);
 			if (status) status.textContent = 'Message copied. This demo does not send or store submissions.';
 		} catch {
-			if (status) status.textContent = 'Could not copy the message. Please select and copy it manually.';
+			if (copyFallback instanceof HTMLElement) copyFallback.hidden = false;
+			if (copyFallbackMessage instanceof HTMLTextAreaElement) {
+				copyFallbackMessage.value = message;
+				copyFallbackMessage.focus();
+				copyFallbackMessage.select();
+			}
+			if (status) status.textContent = 'Automatic copying is unavailable. The prepared message is selected below for you to copy.';
 		}
 	});
 </script>
