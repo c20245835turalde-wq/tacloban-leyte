@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout
+	title="Heritage & landmarks"
+	description="Explore historic landmarks, cultural heritage, and natural attractions across Leyte, Philippines."
+>
+	<PageHeader
+		eyebrow="Places with a past"
+		title="The island, in landmarks."
+		description="Trace stories of resilience and connection, from Tacloban’s heritage streets to Leyte’s blue-water horizons."
+		image="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90"
+		imageAlt="A sweeping landscape of mountains, water, and green shores"
+	/>
+	<Section
+		id="places"
+		eyebrow="Eight places to begin"
+		title="History, nature &amp; open horizons."
+		description="A considered collection of cultural landmarks and natural places around the province. Check local access, weather, and travel requirements before setting out."
+		className="catalog-section"
+	>
+		<div class="landmark-grid">
+			{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+		</div>
+	</Section>
+	<section class="note-strip">
+		<span class="note-strip-icon" aria-hidden="true">✳</span>
+		<p><strong>Travel with care.</strong> Island trips may require a local boat, registration, and environmental fees. Ask the municipal tourism office for current conditions before you go.</p>
+		<a class="text-link" href="/visit">Visitor guide <span aria-hidden="true">↗</span></a>
+	</section>
+</BaseLayout>

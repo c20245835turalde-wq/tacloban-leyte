@@ -1,16 +1,92 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
+
+const featuredPlaces = [landmarks[0], landmarks[2]];
+const featuredFestival = festivals[0];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Discover Leyte"
+	description="Explore the heritage, island landscapes, and living traditions of Tacloban and Leyte, Philippines."
+>
+	<section class="home-hero">
+		<img
+			class="home-hero-image"
+			src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=90"
+			alt="Sunlight on the blue water of a tropical strait"
+			fetchpriority="high"
+		/>
+		<div class="home-hero-overlay"></div>
+		<div class="home-hero-content">
+			<p class="eyebrow eyebrow-light hero-kicker"><span></span> Eastern Visayas · Philippines</p>
+			<h1>Where the land<br />remembers the <em>sea.</em></h1>
+			<p class="hero-description">
+				Meet Leyte through its living history, island horizons, and the warmth of Waray culture.
+			</p>
+			<div class="hero-actions">
+				<a class="button button-light" href="/landmarks">Explore Leyte <span aria-hidden="true">↗</span></a>
+				<a class="hero-text-link" href="/visit">Plan your journey <span aria-hidden="true">↓</span></a>
+			</div>
+		</div>
+		<div class="hero-bottom">
+			<span>LEYTE ISLAND · 11° N, 125° E</span>
+			<span>Landmarks, traditions &amp; local life</span>
+		</div>
+	</section>
+
+	<Section
+		id="about"
+		eyebrow="A place shaped by the tides"
+		title="An island of many stories."
+		description="On Leyte, history and everyday life meet between green highlands and the Pacific. Start in Tacloban, then follow the coast to towns, memorials, and quiet island shores."
+		className="intro-section"
+	>
+		<div class="intro-aside reveal">
+			<span class="intro-aside-mark" aria-hidden="true">W</span>
+			<p><strong>Waray-Waray</strong><br />A language and culture rooted in Eastern Visayas.</p>
+			<a href="/festivals" class="text-link">Meet the traditions <span aria-hidden="true">↗</span></a>
+		</div>
+	</Section>
+
+	<Section
+		id="highlights"
+		eyebrow="A few reasons to linger"
+		title="Landmarks &amp; living heritage."
+		description="From a landmark strait crossing to the shores of Palo, these places hold stories worth slowing down for."
+		className="highlights-section"
+	>
+		<div class="home-feature-grid">
+			{featuredPlaces.map((landmark) => <LandmarkCard landmark={landmark} featured />)}
+			<div class="festival-feature reveal">
+				<div class="festival-feature-top">
+					<span class="feature-label">Festival spotlight</span>
+					<span class="festival-feature-number">{featuredFestival.number}</span>
+				</div>
+				<p class="card-location">{featuredFestival.date} · {featuredFestival.location}</p>
+				<h3>{featuredFestival.name}</h3>
+				<p>{featuredFestival.description}</p>
+				<a href="/festivals" class="text-link">See the cultural calendar <span aria-hidden="true">↗</span></a>
+				<div class="festival-feature-art" aria-hidden="true"><span>LEYTE</span></div>
+			</div>
+		</div>
+	</Section>
+
+	<section class="explore-banner">
+		<div class="explore-banner-image" aria-hidden="true"></div>
+		<div class="explore-banner-content reveal">
+			<p class="eyebrow eyebrow-light">Make room for discovery</p>
+			<h2>Your Leyte story<br />starts <em>here.</em></h2>
+			<p>Find the places, festivals, and practical details to make a thoughtful visit.</p>
+			<div class="explore-links">
+				<a href="/landmarks">Explore landmarks <span aria-hidden="true">↗</span></a>
+				<a href="/festivals">Find a festival <span aria-hidden="true">↗</span></a>
+				<a href="/visit">Visitor guide <span aria-hidden="true">↗</span></a>
+			</div>
+		</div>
+		<span class="explore-banner-note">PRESENCE OVER PACE</span>
+	</section>
+</BaseLayout>

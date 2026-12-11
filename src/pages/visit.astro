@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+	title="Visitor guide"
+	description="Plan a trip to Tacloban and Leyte with practical travel information, seasonal tips, and a visitor inquiry form."
+>
+	<PageHeader
+		eyebrow="A little planning goes a long way"
+		title="Make the journey your own."
+		description="A few useful notes for getting here, choosing your season, and exploring Leyte with respect for the places and people who call it home."
+		image="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90"
+		imageAlt="Tropical beach with turquoise water and pale sand"
+	/>
+	<Section
+		id="visitor-info"
+		eyebrow="Before you set out"
+		title="The essentials, thoughtfully gathered."
+		description="Use Tacloban as a starting point to explore Leyte. Check transport schedules and local advisories before each leg of your trip."
+		className="visit-info-section"
+	>
+		<div class="visit-info-grid">
+			<article class="info-card reveal">
+				<span class="info-icon" aria-hidden="true">↗</span>
+				<p class="eyebrow">Getting here</p>
+				<h3>Arrive by air or road.</h3>
+				<p>Daniel Z. Romualdez Airport serves Tacloban, with domestic connections that vary by season. Buses and vans connect the city with towns across Leyte; the San Juanico Bridge links the island to Samar.</p>
+				<span class="info-footnote">Confirm routes and schedules with your carrier.</span>
+			</article>
+			<article class="info-card reveal">
+				<span class="info-icon" aria-hidden="true">☼</span>
+				<p class="eyebrow">When to visit</p>
+				<h3>Follow the season.</h3>
+				<p>February to May is generally drier. June brings major city celebrations, while the wetter months can bring heavy rain and typhoons. Build flexibility into your plans year-round.</p>
+				<span class="info-footnote">Weather can change quickly in the tropics.</span>
+			</article>
+			<article class="info-card reveal">
+				<span class="info-icon" aria-hidden="true">⌖</span>
+				<p class="eyebrow">Tourism desk</p>
+				<h3>Ask before you go.</h3>
+				<p>For current festival programs, attraction access, and island permits, contact the relevant city or municipal tourism office. Office hours are commonly weekdays, around 8 am–5 pm.</p>
+				<span class="info-footnote">Hours and services may change on holidays.</span>
+			</article>
+		</div>
+	</Section>
+	<section class="travel-note">
+		<div class="travel-note-mark" aria-hidden="true">✳</div>
+		<div>
+			<p class="eyebrow">A note on island visits</p>
+			<h2>Leave only footprints.<br /><em>Bring back a story.</em></h2>
+		</div>
+		<p>Book boats through authorized local operators, follow protected-area rules, bring reusable water containers, and check weather and sea conditions before departure.</p>
+	</section>
+	<section class="contact-section" id="contact">
+		<div class="contact-copy reveal">
+			<p class="eyebrow">The visitor desk</p>
+			<h2>Questions make<br />better journeys.</h2>
+			<p>Use the form to prepare a visitor inquiry or share feedback. This independent guide does not represent a government tourism office.</p>
+			<a href="/landmarks" class="text-link">Browse the landmarks <span aria-hidden="true">↗</span></a>
+		</div>
+		<ContactForm />
+	</section>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/landmarks', label: 'Landmarks' },
+	{ href: '/festivals', label: 'Festivals' },
+	{ href: '/visit', label: 'Visitor guide' },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+	<div class="header-inner">
+		<a class="brand" href="/" aria-label="Leyte, Between Land and Sea home">
+			<span class="brand-mark" aria-hidden="true">L</span>
+			<span class="brand-copy"><strong>LEYTE</strong><small>BETWEEN LAND &amp; SEA</small></span>
+		</a>
+		<button
+			class="menu-toggle"
+			type="button"
+			aria-label="Open navigation menu"
+			aria-expanded="false"
+			aria-controls="primary-nav"
+		>
+			<span class="sr-only">Open navigation menu</span>
+			<span></span><span></span>
+		</button>
+		<nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+			{links.map((link) => (
+				<a
+					href={link.href}
+					aria-current={currentPath === link.href ? 'page' : undefined}
+					class:list={{ 'nav-link': true, 'is-current': currentPath === link.href }}
+				>
+					{link.label}
+				</a>
+			))}
+			<a class="nav-cta" href="/visit">Plan your visit <span aria-hidden="true">↗</span></a>
+			<button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+				<span class="theme-icon" aria-hidden="true">◐</span>
+			</button>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const menuToggle = document.querySelector('.menu-toggle');
+	const menuLabel = menuToggle?.querySelector('.sr-only');
+	const navigation = document.querySelector('#primary-nav');
+	const themeToggle = document.querySelector('.theme-toggle');
+	const themeIcon = document.querySelector('.theme-icon');
+
+	menuToggle?.addEventListener('click', () => {
+		const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+		menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+		menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+		if (menuLabel) menuLabel.textContent = isExpanded ? 'Open navigation menu' : 'Close navigation menu';
+		navigation?.classList.toggle('is-open', !isExpanded);
+	});
+
+	themeToggle?.addEventListener('click', () => {
+		const isDark = document.documentElement.classList.toggle('dark');
+		themeToggle.setAttribute('aria-pressed', String(isDark));
+		themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+		if (themeIcon) themeIcon.textContent = isDark ? '☼' : '◐';
+		try {
+			localStorage.setItem('leyte-theme', isDark ? 'dark' : 'light');
+		} catch {
+			// Theme still changes for this page when storage is unavailable.
+		}
+	});
+
+	if (document.documentElement.classList.contains('dark') && themeToggle) {
+		themeToggle.setAttribute('aria-pressed', 'true');
+		themeToggle.setAttribute('aria-label', 'Switch to light mode');
+		if (themeIcon) themeIcon.textContent = '☼';
+	}
+</script>

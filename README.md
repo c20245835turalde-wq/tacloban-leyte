@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Leyte — Between Land & Sea
+
+A multi-page cultural heritage and visitor guide to Tacloban and Leyte, Philippines. The site introduces local history, natural places, Waray cultural traditions, annual festivals, and practical visitor information.
+
+## Routes
+
+- `/` — destination overview and featured highlights
+- `/landmarks` — heritage sites and natural attractions
+- `/festivals` — annual celebrations and visitor etiquette
+- `/visit` — practical travel information and visitor inquiry form
+
+## Run locally
+
+Requires Node.js `>=22.23.4`.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Create and preview a production build:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Technology
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- Astro with file-based routes and reusable `.astro` components
+- Tailwind CSS v4 via the Vite plugin, with a custom editorial design system
+- GSAP and ScrollTrigger for reduced-motion-aware page and scroll animations
+- Persistent light/dark theme preference using `localStorage`
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Design palette
 
-## 🧞 Commands
+Cloud White surfaces and Iron Slate typography are paired with Cobalt and Terracotta accents.
 
-All commands are run from the root of the project, from a terminal:
+## Notes
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Festival photos are sourced from Wikimedia Commons under CC BY-SA 4.0 and credited on their cards. Festival dates, office hours, transport schedules, and attraction access may change. Confirm current details with the relevant local tourism office or operator before travelling. The visitor form is a static guide form and does not transmit or store submissions; connect a trusted form endpoint before collecting visitor data.
