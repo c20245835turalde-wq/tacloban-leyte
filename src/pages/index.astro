@@ -45,7 +45,7 @@ const featuredFestival = festivals[0];
 		description="On Leyte, history and everyday life meet between green highlands and the Pacific. Start in Tacloban, then follow the coast to towns, memorials, and quiet island shores."
 		className="intro-section"
 	>
-		<div class="intro-aside">
+		<div class="intro-aside reveal">
 			<span class="intro-aside-mark" aria-hidden="true">W</span>
 			<p><strong>Waray-Waray</strong><br />A language and culture rooted in Eastern Visayas.</p>
 			<a href="/festivals" class="text-link">Meet the traditions <span aria-hidden="true">↗</span></a>
@@ -61,7 +61,7 @@ const featuredFestival = festivals[0];
 	>
 		<div class="home-feature-grid">
 			{featuredPlaces.map((landmark) => <LandmarkCard landmark={landmark} featured />)}
-			<div class="festival-feature">
+			<div class="festival-feature reveal">
 				<div class="festival-feature-top">
 					<span class="feature-label">Festival spotlight</span>
 					<span class="festival-feature-number">{featuredFestival.number}</span>
@@ -75,7 +75,7 @@ const featuredFestival = festivals[0];
 		</div>
 	</Section>
 
-	<section class="explore-banner">
+	<section class="explore-banner reveal">
 		<div class="explore-banner-image" aria-hidden="true"></div>
 		<div class="explore-banner-content">
 			<p class="eyebrow eyebrow-light">Make room for discovery</p>

@@ -17,7 +17,7 @@ interface Props {
 const { landmark, featured = false } = Astro.props;
 ---
 
-<article class:list={['landmark-card', { 'landmark-card-featured': featured }]}>
+<article class:list={['landmark-card', 'reveal', { 'landmark-card-featured': featured }]}>
 	<div class="landmark-image-wrap">
 		<img src={landmark.image} alt={landmark.alt} loading={featured ? 'eager' : 'lazy'} />
 		<span class="image-number">{landmark.number}</span>
