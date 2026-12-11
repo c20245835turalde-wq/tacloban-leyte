@@ -37,4 +37,4 @@ Cloud White surfaces and Iron Slate typography are paired with Cobalt and Terrac
 
 ## Notes
 
-Festival photos are sourced from Wikimedia Commons under CC BY-SA 4.0 and credited on their cards. Festival dates, office hours, transport schedules, and attraction access may change. Confirm current details with the relevant local tourism office or operator before travelling. The visitor form is a static guide form and does not transmit or store submissions; connect a trusted form endpoint before collecting visitor data.
+The first two festival photos are sourced from Wikimedia Commons under CC BY-SA 4.0 and credited on their cards. The Buyogan and Balyu-an cards use user-provided illustrative photos, not photos verified to depict those specific events. Festival dates, office hours, transport schedules, and attraction access may change. Confirm current details with the relevant local tourism office or operator before travelling. The visitor form is a static guide form and does not transmit or store submissions; connect a trusted form endpoint before collecting visitor data.

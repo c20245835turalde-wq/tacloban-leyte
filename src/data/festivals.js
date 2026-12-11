@@ -32,9 +32,8 @@ export const festivals = [
 		location: 'Abuyog, Leyte',
 		description:
 			'Abuyog celebrates its name and local stories with lively bee-inspired costumes, dance, and a town fiesta program.',
-		image:
-			'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
-		alt: 'An illustrative crowd scene for the Buyogan Festival',
+		image: '/images/festivals/buyogan-illustrative.png',
+		alt: 'A festival participant holding a decorated Santo Niño image; illustrative photo',
 	},
 	{
 		number: '04',
@@ -43,8 +42,7 @@ export const festivals = [
 		location: 'Tacloban City',
 		description:
 			'A city tradition tied to the annual fiesta, retelling the story of Tacloban’s Santo Niño image through a symbolic exchange and community gathering.',
-		image:
-			'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85',
-		alt: 'An illustrative community gathering for the Balyu-an Rites',
+		image: '/images/festivals/balyu-an-illustrative.png',
+		alt: 'Festival dancers in colorful costumes before a large Santo Niño image; illustrative photo',
 	},
 ];
