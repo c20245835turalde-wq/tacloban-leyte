@@ -2,10 +2,14 @@
 ---
 
 <form class="contact-form" id="visitor-contact-form">
-	<p class="form-intro">Prepare a visitor inquiry or leave feedback. This demonstration form does not send messages to an inbox.</p>
+	<p class="form-intro">Send a visitor inquiry or leave feedback. Your message goes to the site contact by email and is not stored by this guide.</p>
+	<div class="sr-only" aria-hidden="true">
+		<label for="website">Leave this field empty</label>
+		<input id="website" type="text" name="website" tabindex="-1" autocomplete="off" />
+	</div>
 	<label>
 		<span>Your name</span>
-		<input type="text" name="name" autocomplete="name" placeholder="How should we address you?" required />
+		<input type="text" name="name" autocomplete="name" maxlength="100" placeholder="How should we address you?" required />
 	</label>
 	<label>
 		<span>Email address</span>
@@ -13,6 +17,7 @@
 			type="email"
 			name="email"
 			autocomplete="email"
+			maxlength="254"
 			placeholder="you@example.com"
 			required
 		/>
@@ -22,7 +27,6 @@
 		<textarea
 			name="message"
 			rows="4"
-			minlength="10"
 			maxlength="1200"
 			placeholder="Share your question or feedback..."
 			required></textarea>
@@ -30,44 +34,55 @@
 	<button class="button button-dark form-submit" type="submit">
 		Send <span aria-hidden="true">↗</span>
 	</button>
-	<div class="copy-fallback" id="copy-fallback" hidden>
-		<label for="copy-fallback-message">Message to copy manually</label>
-		<textarea id="copy-fallback-message" rows="6" readonly></textarea>
-	</div>
 	<p class="form-note" id="form-status" role="status" aria-live="polite">
-		This guide is an independent visitor resource. Please confirm official schedules and services locally.
+		Your message will be sent securely by email. Please do not include sensitive personal information.
 	</p>
 </form>
 
 <script>
 	const form = document.querySelector('#visitor-contact-form');
 	const status = document.querySelector('#form-status');
-	const copyFallback = document.querySelector('#copy-fallback');
-	const copyFallbackMessage = document.querySelector('#copy-fallback-message');
+	const submitButton = form?.querySelector('button[type="submit"]');
 
 	form?.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		if (!(form instanceof HTMLFormElement)) return;
 
 		const fields = new FormData(form);
-		const message = [
-			`Name: ${String(fields.get('name') ?? '')}`,
-			`Email: ${String(fields.get('email') ?? '')}`,
-			'',
-			String(fields.get('message') ?? ''),
-		].join('\n');
+		if (submitButton instanceof HTMLButtonElement) submitButton.disabled = true;
+		if (status) status.textContent = 'Sending your message…';
 
 		try {
-			await navigator.clipboard.writeText(message);
-			if (status) status.textContent = 'Message copied. This demo does not send or store submissions.';
-		} catch {
-			if (copyFallback instanceof HTMLElement) copyFallback.hidden = false;
-			if (copyFallbackMessage instanceof HTMLTextAreaElement) {
-				copyFallbackMessage.value = message;
-				copyFallbackMessage.focus();
-				copyFallbackMessage.select();
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					name: fields.get('name'),
+					email: fields.get('email'),
+					message: fields.get('message'),
+					website: fields.get('website'),
+				}),
+			});
+			const result: unknown = await response.json();
+
+			if (!response.ok) {
+				const errorMessage =
+					typeof result === 'object' &&
+					result !== null &&
+					'message' in result &&
+					typeof result.message === 'string'
+						? result.message
+						: 'We could not send your message. Please try again.';
+				if (status) status.textContent = errorMessage;
+				return;
 			}
-			if (status) status.textContent = 'Automatic copying is unavailable. The prepared message is selected below for you to copy.';
+
+			if (status) status.textContent = 'Your message has been sent. Thank you for getting in touch.';
+			form.reset();
+		} catch {
+			if (status) status.textContent = 'We could not send your message. Please check your connection and try again.';
+		} finally {
+			if (submitButton instanceof HTMLButtonElement) submitButton.disabled = false;
 		}
 	});
 </script>

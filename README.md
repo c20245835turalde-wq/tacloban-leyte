@@ -25,6 +25,10 @@ npm run build
 npm run preview
 ```
 
+## Visitor messages
+
+The visitor form sends submissions through the Vercel server endpoint to Resend. Configure `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` as production environment variables in Vercel. For unrestricted sending, `CONTACT_FROM_EMAIL` must use a domain verified with Resend. Resend's `onboarding@resend.dev` test sender can only deliver to the Resend account owner's email. `CONTACT_TO_EMAIL` receives submissions, while the visitor's address is set as the reply-to address. The form does not store submissions.
+
 ## Technology
 
 - Astro with file-based routes and reusable `.astro` components
@@ -37,4 +41,4 @@ Cloud White surfaces and Iron Slate typography are paired with Cobalt and Terrac
 
 ## Notes
 
-Photos for the Santo Niño Shrine Museum, San Juanico Bridge, Leyte Provincial Capitol, and M/V Eva Jocelyn Memorial were provided by the site owner. Other landmark photos are representative and may not depict the named sites. The first two festival photos are sourced from Wikimedia Commons under CC BY-SA 4.0 and credited on their cards. The Buyogan and Balyu-an cards use user-provided illustrative photos, not photos verified to depict those specific events. Festival dates, office hours, transport schedules, and attraction access may change. Confirm current details with the relevant local tourism office or operator before travelling. The visitor form is a static guide form and does not transmit or store submissions; connect a trusted form endpoint before collecting visitor data.
+Photos for the Santo Niño Shrine Museum, San Juanico Bridge, Leyte Provincial Capitol, and M/V Eva Jocelyn Memorial were provided by the site owner. Other landmark photos are representative and may not depict the named sites. The first two festival photos are sourced from Wikimedia Commons under CC BY-SA 4.0 and credited on their cards. The Buyogan and Balyu-an cards use user-provided illustrative photos, not photos verified to depict those specific events. Festival dates, office hours, transport schedules, and attraction access may change. Confirm current details with the relevant local tourism office or operator before travelling.
