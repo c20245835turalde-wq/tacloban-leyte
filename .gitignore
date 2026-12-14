@@ -6,6 +6,9 @@ dist/
 # dependencies
 node_modules/
 
+# nested Astro starter project
+/tacloban-leyte/
+
 # logs
 npm-debug.log*
 yarn-debug.log*
