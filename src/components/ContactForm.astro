@@ -18,17 +18,6 @@
 		/>
 	</label>
 	<label>
-		<span>What can we help with?</span>
-		<select name="topic" required>
-			<option value="" disabled selected>Select a topic</option>
-			<option>Getting around Leyte</option>
-			<option>Landmarks and local history</option>
-			<option>Festivals and cultural events</option>
-			<option>Responsible island visits</option>
-			<option>Other visitor feedback</option>
-		</select>
-	</label>
-	<label>
 		<span>Your message</span>
 		<textarea
 			name="message"
@@ -39,7 +28,7 @@
 			required></textarea>
 	</label>
 	<button class="button button-dark form-submit" type="submit">
-		Copy message <span aria-hidden="true">↗</span>
+		Send <span aria-hidden="true">↗</span>
 	</button>
 	<div class="copy-fallback" id="copy-fallback" hidden>
 		<label for="copy-fallback-message">Message to copy manually</label>
@@ -64,7 +53,6 @@
 		const message = [
 			`Name: ${String(fields.get('name') ?? '')}`,
 			`Email: ${String(fields.get('email') ?? '')}`,
-			`Topic: ${String(fields.get('topic') ?? '')}`,
 			'',
 			String(fields.get('message') ?? ''),
 		].join('\n');
